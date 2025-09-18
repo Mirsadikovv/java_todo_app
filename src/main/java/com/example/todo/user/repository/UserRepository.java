@@ -1,0 +1,14 @@
+package com.example.todo.user.repository;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.example.todo.user.model.User;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+    @Override
+    public Page<User> findAll(Pageable pageable);
+}
